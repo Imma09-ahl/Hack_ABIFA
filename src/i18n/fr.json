@@ -1,0 +1,34 @@
+{
+  "app": {
+    "name": "Bouclier MoMo",
+    "tagline": "Vérificateur anti-arnaque Mobile Money Bénin",
+    "disclaimer": "Bouclier MoMo est un assistant préventif. Il ne certifie ni ne valide aucune transaction financière."
+  },
+  "verdicts": {
+    "danger": {
+      "label": "Danger détecté",
+      "badge": "ARNAQUE SUSPECTÉE",
+      "action": "Ne donnez aucun argent, ne cliquez sur rien !"
+    },
+    "doute": {
+      "label": "Doute sérieux",
+      "badge": "VÉRIFICATION REQUISE",
+      "action": "Prudence : vérifiez votre solde avant d'agir."
+    },
+    "nothing_suspicious_detected": {
+      "label": "Rien de suspect détecté",
+      "badge": "VIGILANCE CONSEILLÉE",
+      "action": "Vérifiez toujours votre solde réel via *880# ou *855#."
+    }
+  },
+  "tabs": {
+    "sms": "Vérifier un SMS",
+    "link": "Vérifier un Lien",
+    "screenshot": "Vérifier une Capture"
+  },
+  "safety": {
+    "checkBalanceMtn": "Code solde MTN : *880#",
+    "checkBalanceMoov": "Code solde Moov : *855#",
+    "officialHotline": "Assistance opérateur : 111 (gratuit)"
+  }
+}

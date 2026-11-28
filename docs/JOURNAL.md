@@ -44,3 +44,30 @@ Chaque agent IA ou développeur terminant une session de travail ou une tâche d
 - **Prochaine étape recommandée** :
   - Compléter les 5 documents de coordination dans `docs/briefs/`.
   - Valider l'exécution des tests Vitest, du linter et du compilateur TypeScript.
+
+### [2026-11-28 10:30] - Membre 1 (Local Engine) - Branche `feat/local-engine`
+- **Tâche(s) traitée(s)** : P1, P2, P3, P4, P8 (MVP Local Engine)
+- **Fichiers créés** :
+  - Engine (`src/engine/`) : `textNormalizer.ts`, `domainMatcher.ts`, `linkAnalyzer.ts`, `messageAnalyzer.ts`, `verdictEngine.ts`, `index.ts`
+  - Engine Tests (`src/engine/__tests__/`) : `textNormalizer.test.ts`, `domainMatcher.test.ts`, `linkAnalyzer.test.ts`, `messageAnalyzer.test.ts`, `verdictEngine.test.ts`
+  - OCR (`src/ocr/`) : `imageReader.ts`, `index.ts`
+  - OCR Tests (`src/ocr/__tests__/`) : `imageReader.test.ts`
+  - Offline (`src/offline/`) : `storage.ts`, `offlineQueue.ts`, `index.ts`
+  - Offline Tests (`src/offline/__tests__/`) : `offlineQueue.test.ts`
+  - Data : `src/data/examples.json` (5 exemples démo)
+- **Fichiers modifiés** : Aucun (respect des contrats `src/shared/` gelés)
+- **Contrats partagés impactés** : Aucun modifié. Utilisation stricte de `src/shared/verdict.ts`, `signals.ts`, `request.ts`, `response.ts`, `queue.ts`, `constants.ts`, `schemas.ts`.
+- **Décisions techniques prises** :
+  - Normalisation texte : accents, obfuscation (zero-width, emojis), mots-clés fraude (6 catégories, 4 niveaux sévérité)
+  - Détection domaines : liste officielle MTN/Moov, typosquatting (Levenshtein > 70%), TLDs suspects, hébergements gratuits, sous-domaines excessifs
+  - Analyse liens : raccourcisseurs, IP directes, mots-clés phishing dans path/query, HTTPS manquant
+  - Analyse messages : expéditeurs (officiel vs individuel), patterns fraude (faux crédit, trop-perçu, USSD malveillant, menaces, faux agent, loterie, frais, code secret), codes USSD de transfert, numéros de téléphone
+  - Moteur verdict : scoring pondéré (sévérité × catégorie), 3 verdicts uniquement, rappel sécurité obligatoire, recommandations par verdict
+  - OCR : Tesseract.js (fra+eng), worker singleton, fallback anglais si confiance < 30%, progression callbacks
+  - Hors-ligne : IndexedDB (queue + metadata), auto-sync online/offline, retry exponentiel (max 3), callbacks UI
+- **Problèmes rencontrés & Solutions** :
+  - Dépendances non installées (npm non exécutable en PowerShell sans policy) : tests non exécutables localement, structure prête pour `npm install && npm run test:run`
+  - Import `crypto.randomUUID` non disponible en Node < 19 : fallback timestamp+random
+- **Prochaine étape recommandée** :
+  - Exécuter `npm install` puis `npm run test:run` et `npm run typecheck` pour valider
+  - Membres 2 & 3 : consommer les exports via `src/engine/index.ts`, `src/ocr/index.ts`, `src/offline/index.ts`

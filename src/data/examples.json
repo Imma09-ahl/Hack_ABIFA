@@ -1,0 +1,55 @@
+{
+  "examples": [
+    {
+      "id": "example-1",
+      "title": "Faux crédit MTN avec demande de remboursement",
+      "type": "sms",
+      "content": "MTN MobileMoney: Votre compte a ete credite de 50.000 FCFA. Ref: TXN88291. Trop-percu detecte, merci de rembourser 25.000 FCFA au +22997123456 via *880*2*25000*1234#. Urgent !",
+      "sender": "MTN MobileMoney",
+      "expectedVerdict": "danger",
+      "description": "Arnaque classique du trop-perçu : faux SMS de crédit suivi d'une demande de remboursement via code USSD de transfert"
+    },
+    {
+      "id": "example-2",
+      "title": "Lien de phishing imitant Moov Money",
+      "type": "link",
+      "content": "https://moov-money-bj.com/validation-compte?token=abc123",
+      "sender": "Inconnu",
+      "expectedVerdict": "danger",
+      "description": "Domaine de typosquatting imitant moovmoney.bj avec paramètre suspect 'token' pour vol d'identifiants"
+    },
+    {
+      "id": "example-3",
+      "title": "Fausse notification de gain loterie",
+      "type": "sms",
+      "content": "FELICITATIONS ! Vous avez gagne 1.000.000 FCFA a la loterie MTN MoMo. Pour recuperer votre gain, composez *880*5*1000000*0000# avant 24h. Frais de traitement: 5.000 FCFA.",
+      "sender": "+22997888777",
+      "expectedVerdict": "danger",
+      "description": "Arnaque à la loterie : gain fictif, demande de code USSD de transfert et frais fictifs"
+    },
+    {
+      "id": "example-4",
+      "title": "Message suspect d'agent MoMo",
+      "type": "sms",
+      "content": "Bonjour, je suis votre agent MoMo. Votre compte risque d'etre bloque. Merci de confirmer votre code secret en repondant a ce SMS pour le debloquer. Cordialement, Service Client.",
+      "sender": "Agent MoMo",
+      "expectedVerdict": "danger",
+      "description": "Usurpation d'identité d'agent avec menace de blocage et demande de code secret (jamais demandé par les vrais opérateurs)"
+    },
+    {
+      "id": "example-5",
+      "title": "Notification de solde légitime MTN",
+      "type": "sms",
+      "content": "MTN MoMo: Votre solde actuel est de 25.500 FCFA. Ref: SOL123456. Pour tout renseignement, composez *880#. Merci de votre fidelite.",
+      "sender": "MTN MoMo",
+      "expectedVerdict": "nothing_suspicious_detected",
+      "description": "Vraie notification de solde MTN : format officiel, code USSD de consultation uniquement (*880#), pas de demande d'action"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "description": "Cinq exemples prédéfinis pour le mode démo de Bouclier MoMo",
+    "languages": ["fr"],
+    "operators": ["MTN", "MOOV"]
+  }
+}
